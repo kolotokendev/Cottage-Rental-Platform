@@ -1,0 +1,158 @@
+.row-red{
+  background-color: #f19494;
+}
+
+/* --- Globalni stil i pozadina --- */
+:host {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    height: 95vh;
+    padding: 20px;
+    box-sizing: border-box;
+    background-color: #f4f7f9;
+}
+
+/* --- Kontejner za celu komponentu ("kartica") --- */
+.content-card {
+    width: 1000px;
+    height: 100%;
+    background: #ffffff;
+    border-radius: 16px;
+    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.1);
+    display: flex;
+    flex-direction: column;
+    overflow: hidden;
+}
+
+h2 {
+    padding: 20px 25px 15px 25px;
+    margin: 0;
+    font-size: 1.6em;
+    color: #1e293b;
+    border-bottom: 1px solid #eef2f7;
+}
+
+/* --- Filter polja --- */
+.filter-row {
+    display: grid;
+    grid-template-columns: 1fr 1fr; /* 2 filtera u jednom redu */
+    gap: 15px;
+    padding: 20px 25px;
+    border-bottom: 1px solid #eef2f7;
+    flex-shrink: 0;
+}
+.filter-row input {
+    width: 100%;
+    padding: 10px 14px;
+    border-radius: 8px;
+    border: 1px solid #ddd;
+    font-size: 0.95em;
+    box-sizing: border-box;
+}
+.filter-row input:focus {
+    border-color: #4f46e5;
+    box-shadow: 0 0 0 3px rgba(79, 70, 229, 0.1);
+    outline: none;
+}
+
+/* --- Tabela i skrolovanje --- */
+.table-wrapper {
+    flex-grow: 1; /* Tabela zauzima ostatak prostora */
+    overflow-y: auto; /* Tabela dobija skrol bar */
+}
+table {
+    width: 100%;
+    border-collapse: collapse;
+}
+.mat-mdc-header-cell {
+    background-color: #f8fafc;
+    font-size: 0.85em;
+    font-weight: 600;
+    color: #64748b;
+    text-transform: uppercase;
+}
+td, th {
+    padding: 14px 25px;
+    text-align: left;
+    border-bottom: 1px solid #eef2f7;
+}
+
+tr:last-child td {
+    border-bottom: none;
+}
+
+/* Definišemo širine kolona */
+.mat-column-name { width: 25%; }
+.mat-column-place { width: 35%; }
+.mat-column-rating { width: 25%; }
+.mat-column-details { width: 15%; }
+
+
+/* --- Stil za dugme u tabeli --- */
+.btn-deny {
+    background-color: #dc3545; /* Crvena pozadina */
+    color: white;              /* Bela slova */
+}
+.btn-deny:hover {
+    background-color: #c82333; /* Tamnija crvena za hover */
+}
+:host ::ng-deep .mat-mdc-unelevated-button {
+    padding: 0 12px !important;
+    line-height: 32px !important;
+}
+
+
+/* --- Stil za rejting i zvezdice --- */
+.rating-cell-content { display: flex; align-items: center; gap: 10px; }
+.rating-text { font-size: 0.9em; color: #64748b; }
+.stars-row { display: flex; }
+.star-filled { color: #facc15; font-size: 20px; }
+.star-empty { color: #cbd5e1; font-size: 20px; }
+
+/* --- Stil za "zabranjene" redove (VAŽNO) --- */
+/* Vaša `getRowClass` funkcija treba da vraća klasu 'forbidden-row' */
+.forbidden-row {
+    background-color: #fff1f2; /* Svetlo crvena pozadina */
+}
+.forbidden-row td {
+    opacity: 0.7;
+}
+
+tr:has(.btn-deny) {
+    background-color: #fff1f2 !important; /* Svetlo crvena pozadina */
+}
+
+tr:has(.btn-deny) td {
+    opacity: 0.7;
+}
+
+tr:has(.btn-deny):hover {
+    background-color: #ffe4e6 !important;
+    opacity: 1;
+}
+
+tr:has(.btn-deny):hover td {
+    opacity: 1;
+}
+
+/* --- Responzivnost --- */
+@media (max-width: 768px) {
+    :host {
+        height: fit-content;
+        padding: 10px;
+        width: fit-content;
+    }
+    .content-card {
+        height: auto;
+        display: flex;
+        flex-direction: column;
+        align-items: stretch;
+        overflow-x: visible;
+    }
+    .filter-row {
+        display: flex;
+        flex-direction: column;
+        align-items: stretch;
+    }
+}

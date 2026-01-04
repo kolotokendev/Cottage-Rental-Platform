@@ -1,0 +1,34 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <title>Login</title>
+</head>
+
+<body>
+    <table class="main_form">
+        <h2>Login</h2>
+
+        <div class="grid">
+            <div class="main_group full-width">
+                <label for="username">Username</label>
+                <input type="text" name="username" [(ngModel)]="user.username" placeholder="Input username" required>
+            </div>
+            <div class="main_group full-width">
+                <label for="password">Password</label>
+                <input type="password" name="password" [(ngModel)]="user.password" placeholder="Input password" required>
+            </div>
+        </div>
+
+        <button type="button" (click)="getProfile(user)">Sign in</button>
+        <button type="button" (click)="guest()" class="guest-btn">Login as Guest</button>
+
+
+        <p id="registration">
+            <a routerLink="/registration">Sign up</a>
+        </p>
+      </table>
+</body>
+
+</html>

@@ -1,0 +1,82 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Guest page</title>
+</head>
+<body>
+
+<div class="page-container">
+
+    <div class="stats-grid">
+        <div class="stat-card">
+            <span class="stat-value">{{totalCottages}}</span>
+            <span class="stat-label">Total Cottages</span>
+        </div>
+        <div class="stat-card">
+            <span class="stat-value">{{totalOwners}}</span>
+            <span class="stat-label">Total Owners</span>
+        </div>
+        <div class="stat-card">
+            <span class="stat-value">{{totalTourist}}</span>
+            <span class="stat-label">Total Tourists</span>
+        </div>
+        <div class="stat-card">
+            <span class="stat-value">{{reservation1d}}</span>
+            <span class="stat-label">Reservations (Last 24h)</span>
+        </div>
+        <div class="stat-card">
+            <span class="stat-value">{{reservation7d}}</span>
+            <span class="stat-label">Reservations (Last 7 days)</span>
+        </div>
+        <div class="stat-card">
+            <span class="stat-value">{{reservation30d}}</span>
+            <span class="stat-label">Reservations (Last 30 days)</span>
+        </div>
+    </div>
+
+    <div class="table-container card">
+        <div class="filter-row">
+            <p>Filter</p>
+            <input [(ngModel)]="filterName" placeholder="Name" (input)="applyColumnFilter(filterName, 'name')"/>
+            <input [(ngModel)]="filterPlace" placeholder="Place" (input)="applyColumnFilter(filterPlace, 'place')"/>
+            <input [(ngModel)]="filterPriceOnSeason" placeholder="Price On Season" (input)="applyColumnFilter(filterPriceOnSeason, 'priceOnSeason')"/>
+             <input [(ngModel)]="filterPriceOffSeason" placeholder="Price Off Season" (input)="applyColumnFilter(filterPriceOffSeason, 'priceOffSeason')"/>
+        </div>
+        <div class="table-wrapper">
+            <table mat-table [dataSource]="dataSource" matSort>
+                <ng-container matColumnDef="name">
+                    <th style="background-color: #e2e8f0; width:25%;" mat-header-cell *matHeaderCellDef mat-sort-header>Name</th>
+                    <td mat-cell *matCellDef="let element" style="width:25%;">{{ element.name }}</td>
+                </ng-container>
+                <ng-container matColumnDef="place">
+                    <th style="background-color: #e2e8f0; width:25%;" mat-header-cell *matHeaderCellDef mat-sort-header>Place</th>
+                    <td mat-cell *matCellDef="let element" style="width:25%;">{{ element.place }}</td>
+                </ng-container>
+                <ng-container matColumnDef="priceOnSeason">
+                    <th style="background-color: #e2e8f0 ; width:10%;" mat-header-cell *matHeaderCellDef mat-sort-header>Price On Seasson Person/Day &euro;</th>
+                    <td mat-cell *matCellDef="let element" style="width:10%;">{{ element.priceOnSeason }}</td>
+                </ng-container>
+                <ng-container matColumnDef="priceOffSeason">
+                    <th style="background-color: #e2e8f0; width:20%;; width:10%;" mat-header-cell *matHeaderCellDef mat-sort-header>Price Off Seasson Person/Day &euro;</th>
+                    <td mat-cell *matCellDef="let element" style="width:10%;">{{ element.priceOffSeason }}</td>
+                </ng-container>
+                <ng-container matColumnDef="longitude">
+                    <th style="background-color: #e2e8f0; width:15%;" mat-header-cell *matHeaderCellDef mat-sort-header>Longitude</th>
+                    <td mat-cell *matCellDef="let element" style="width:15%;">{{ element.longitude }}</td>
+                </ng-container>
+                <ng-container matColumnDef="latitude">
+                    <th style="background-color: #e2e8f0; width:15%;" mat-header-cell *matHeaderCellDef mat-sort-header>Latitude</th>
+                    <td mat-cell *matCellDef="let element" style="width:15%;">{{ element.latitude }}</td>
+                </ng-container>
+
+                <tr mat-header-row *matHeaderRowDef="displayedColumns; sticky: true"></tr>
+                <tr mat-row *matRowDef="let row; columns: displayedColumns;"></tr>
+            </table>
+        </div>
+    </div>
+
+</div>
+
+</body>
+</html>

@@ -1,0 +1,23 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Message dialog</title>
+</head>
+<body>
+
+<div class="dialog-container">
+
+
+    <p class="dialog-message" [innerHTML]="message"></p>
+
+    <div class="dialog-actions">
+        <button class="btn btn-confirm" *ngIf="isYES" (click)="actionYES()">YES</button>
+        <button class="btn btn-confirm" *ngIf="isOK" (click)="actionOK()">OK</button>
+        <button class="btn btn-cancel" *ngIf="isNO" (click)="actionNO()">NO</button>
+    </div>
+
+</div>
+
+</body>
+</html>

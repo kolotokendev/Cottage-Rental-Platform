@@ -1,0 +1,33 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <title>Admin Login</title>
+
+</head>
+
+<body>
+    <form class="main_form admin-form">
+        <h2>Administrator Login</h2>
+
+        <div class="grid">
+            <div class="main_group full-width">
+                <label for="adminUsername">Admin Username</label>
+                <input type="text" name="adminUsername" [(ngModel)] = "user.username" placeholder="Enter admin username" required>
+            </div>
+
+            <div class="main_group full-width">
+                <label for="adminPassword">Password</label>
+                <input type="password" name="adminPassword" [(ngModel)] = "user.password" placeholder="Enter admin password" required>
+            </div>
+        </div>
+
+        <button type="button" (click)="getProfile(user)" class="admin-btn">Login as Admin</button>
+        <p style="text-align:center;margin-top:15px;">
+
+        </p>
+    </form>
+</body>
+
+</html>

@@ -1,0 +1,111 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>My Cottages</title>
+    <link href="https://unpkg.com/maplibre-gl@3.2.1/dist/maplibre-gl.css" rel="stylesheet" />
+</head>
+<body>
+
+<div class="parent">
+
+    <div class="left-column">
+        <div class="filter-row">
+            <p>Filter</p>
+            <input [(ngModel)]="filterName" placeholder="Name" (input)="applyColumnFilter(filterName, 'name')" />
+            <input [(ngModel)]="filterPlace" placeholder="Naziv" (input)="applyColumnFilter(filterPlace, 'place')" />
+        </div>
+
+        <div class="table-container">
+            <table mat-table [dataSource]="dataSource" matSort class="mat-elevation-z8">
+                <ng-container matColumnDef="name">
+                    <th mat-header-cell *matHeaderCellDef style="width: 15%;"mat-sort-header>Name</th>
+                    <td mat-cell *matCellDef="let element" style="width: 15%;">{{ element.name }}</td>
+                </ng-container>
+                <ng-container matColumnDef="place">
+                    <th mat-header-cell *matHeaderCellDef style="width: 15%;"mat-sort-header>Place</th>
+                    <td mat-cell *matCellDef="let element" style="width: 15%;">{{ element.place }}</td>
+                </ng-container>
+                <ng-container matColumnDef="view">
+                    <th mat-header-cell *matHeaderCellDef style="width: 5%;">Details</th>
+                    <td mat-cell *matCellDef="let element" style="width: 5%;">
+                        <button mat-button color="primary" (click)="onView(element.id)">Details</button>
+                    </td>
+                </ng-container>
+                <ng-container matColumnDef="delete">
+                    <th mat-header-cell *matHeaderCellDef style="width: 5%;">Delete</th>
+                    <td mat-cell *matCellDef="let element" style="width: 5%;">
+                        <button mat-button color="warn" (click)="onDelete(element.id)">Delete</button>
+                    </td>
+                </ng-container>
+                <tr mat-header-row *matHeaderRowDef="displayedColumns"></tr>
+                <tr mat-row *matRowDef="let row; columns: displayedColumns;"></tr>
+            </table>
+        </div>
+    </div>
+
+    <div class="middle-column">
+        <div class="cottage-details">
+            <form class="main_form">
+                <div class="main-group">
+                    <label for="name">Cottage name</label>
+                    <input type="text" name="name" [(ngModel)]="cottage.name" placeholder="Input name">
+                </div>
+                <div class="main-group">
+                    <label for="place">Place, City</label>
+                    <input type="text" name="place" [(ngModel)]="cottage.place" placeholder="Input place">
+                </div>
+                <div class="main-group">
+                    <label for="services">Services</label>
+                    <input type="text" name="services" [(ngModel)]="cottage.services" placeholder="Input services">
+                </div>
+                <div class="main-group">
+                    <label for="priceOnSeason">Price on season</label>
+                    <input type="number" name="priceOnSeason" min="1" max="500" step="1"  [(ngModel)]="cottage.priceOnSeason" placeholder="Input price on season">
+                </div>
+                <div class="main-group">
+                    <label for="priceOffSeason">Price off season</label>
+                    <input type="number" name="priceOffSeason" min="1" max="500" step="1" [(ngModel)]="cottage.priceOffSeason" placeholder="Input price off season">
+                </div>
+                <div class="main-group">
+                  <label for="phone">Phone</label>
+                  <input type="text" name="phone" [(ngModel)]="cottage.phone" (blur)="PhoneValidate('blur')" (focus)="PhoneValidate('focus')" placeholder="Input phone">
+                </div>
+                <div class="validation-group" *ngIf="phoneWrong"> {{phoneWrongMessage}}</div>
+                <div class="main-group">
+                    <label for="longitude">Longitude</label>
+                    <input type="text" name="longitude" [(ngModel)]="cottage.longitude" placeholder="Longitude" readonly>
+                </div>
+                <div class="main-group">
+                    <label for="latitude">Latitude</label>
+                    <input type="text" name="latitude" [(ngModel)]="cottage.latitude" placeholder="Latitude" readonly>
+                </div>
+                <div class="form-buttons">
+                    <button *ngIf="switchButton" (click)="addCottage()">Add Cottage</button>
+                    <button *ngIf="!switchButton" (click)="updateCottage()">Update Cottage</button>
+                </div>
+                <div class="main_group import-group">
+                    <label for="fileUpload">IMPORT JSON</label>
+                    <input type="file" #fileInput id="fileUpload" name="image" (change)="onFileSelected($event)" accept=".json" class="upload-field" />
+                </div>
+            </form>
+        </div>
+
+        <div class="cottage-images">
+            <div class="upload-wrapper">
+                 <app-gallery [pictures]="cottage.gallery" (galleryChanged)="updateGallery($event)"></app-gallery>
+
+                 </div>
+        </div>
+    </div>
+
+    <div class="right-column">
+        <div class="cottage-location">
+            <div id="map"></div>
+        </div>
+    </div>
+
+</div>
+
+</body>
+</html>

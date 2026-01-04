@@ -1,0 +1,29 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Action</title>
+</head>
+<body>
+
+<div class="comment-container">
+    <h2>Action</h2>
+
+    <div class="form-group">
+        <button class="accept" (click)="accept()">Accept reservation</button>
+    </div>
+
+    <hr/>
+
+    <div class="form-group">
+        <label for="comment-input">Reason reject</label>
+        <textarea id="comment-input" name="comment" [(ngModel)]="note" rows="4" placeholder="Insert comment..."></textarea>
+    </div>
+
+    <div class="form-group">
+         <button class="reject" (click)="reject()">Reject reservation</button>
+    </div>
+</div>
+
+</body>
+</html>

@@ -1,0 +1,10 @@
+<h2>Gallery</h2>
+
+<input type="file" #fileInput multiple (change)="onFileSelected($event)" />
+
+<div class="gallery">
+  <div class="image-box" *ngFor="let img of galleryImages" (click)="detetePicture(img)">
+    <img [src]="img" alt="Pictures" />
+  </div>
+</div>
+

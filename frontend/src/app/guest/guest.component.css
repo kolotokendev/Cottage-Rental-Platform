@@ -1,0 +1,121 @@
+/* --- Globalni stil i pozadina --- */
+:host {
+    display: block;
+    height: 91vh;
+    box-sizing: border-box;
+    background-color: #f4f7f9;
+}
+
+/* --- Glavni kontejner stranice --- */
+.page-container {
+    padding: 20px;
+    height: 100%;
+    display: flex;
+    flex-direction: column;
+    gap: 20px;
+    overflow-y: auto;
+}
+
+/* --- STATISTIKA --- */
+.stats-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 20px;
+}
+.stat-card {
+    background: #ffffff;
+    padding: 20px;
+    border-radius: 12px;
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.05);
+    border: 1px solid #e2e8f0;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    border-top: 4px solid #4f46e5;
+}
+.stat-value {
+    font-size: 2.5em;
+    font-weight: 700;
+    color: #1e293b;
+}
+.stat-label {
+    font-size: 0.9em;
+    color: #64748b;
+    margin-top: 5px;
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+}
+
+/* --- TABELA --- */
+.table-container.card {
+    background: #ffffff;
+    border-radius: 12px;
+    box-shadow: 0 8px 25px rgba(0, 0, 0, 0.08);
+    display: flex;
+    flex-direction: column;
+    overflow: hidden;
+    flex-grow: 1;
+    min-height: 400px;
+}
+.filter-row {
+    display: flex;
+    gap: 15px;
+    padding: 20px;
+    border-bottom: 1px solid #eef2f7;
+    align-items: center;
+    flex-shrink: 0;
+}
+.filter-row p { margin: 0; font-weight: 500; color: #334155; }
+.filter-row input {
+    flex-grow: 1; padding: 10px 14px; border-radius: 8px;
+    border: 1px solid #ddd; font-size: 0.95em;
+}
+.filter-row input:focus {
+    border-color: #4f46e5; box-shadow: 0 0 0 3px rgba(79, 70, 229, 0.1); outline: none;
+}
+
+.table-wrapper {
+    flex-grow: 1;
+    overflow-y: auto;
+}
+table {
+    width: 100%;
+    border-collapse: collapse;
+}
+
+/* IZMENA: Boja hedera je sada definisana ovde */
+.mat-mdc-header-cell {
+    background-color: #e2e8f0; /* Vaša željena siva boja */
+    font-size: 0.85em;
+    font-weight: 600;
+    color: #64748b;
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+}
+
+td, th {
+    padding: 14px 20px;
+    text-align: left;
+    border-bottom: 1px solid #eef2f7;
+}
+tr:hover {
+    background-color: #f8fafc;
+}
+
+/* --- Responzivnost --- */
+@media (max-width: 1024px) {
+    .stats-grid {
+        grid-template-columns: repeat(2, 1fr);
+    }
+}
+
+@media (max-width: 768px) {
+    :host {
+        height: auto;
+        padding: 10px;
+    }
+    .stats-grid {
+        grid-template-columns: 1fr;
+    }
+}
