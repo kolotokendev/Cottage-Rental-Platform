@@ -1,0 +1,63 @@
+.navbar {
+  display: flex;
+  gap: 10px;
+  align-items: center;
+  background-color: #333;
+  padding: 10px;
+  width: 100%;
+}
+
+.menu a {
+  color: white;
+  text-decoration: none;
+  margin: 0 10px;
+}
+
+.menu-toggle {
+  display: none;
+  font-size: 24px;
+  color: white;
+  background: none;
+  border: none;
+  cursor: pointer;
+}
+
+/* Desktop prikaz – horizontalno */
+.menu {
+  display: flex;
+  gap: 10px;
+}
+
+/* Mobilni prikaz */
+@media (max-width: 768px) {
+  .menu-toggle {
+    display: block;
+  }
+
+  nav{
+    background-color: #333;
+  }
+
+  .menu {
+    display: none;
+  }
+
+  .navbar{
+    display: flex;
+    flex-direction: column;
+    width: 100%;
+    background-color: #333;
+    align-items: start;
+  }
+
+  .menu.open {
+    display: flex;               /* pokaži meni kad je otvoren */
+  }
+
+  /* Linkovi vertikalno */
+  .menu a {
+    padding: 10px;
+    border-top: 1px solid #444;
+    margin: 0;                   /* ukloni horizontalni margin */
+  }
+}

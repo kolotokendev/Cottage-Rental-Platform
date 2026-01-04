@@ -1,0 +1,98 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <title>User Profile</title>
+</head>
+
+<body>
+    <table class="main_form">
+        <h2>User Profile</h2>
+
+        <div class="grid">
+            <div class="main_group" [class.error]="usernameWrong">
+                <label for="username">Username</label>
+                <input type="text" name="username" [(ngModel)]="user.username" (blur)="UsernameValidate('blur')" (focus)="UsernameValidate('focus')" placeholder="Input username" readonly>
+                <div *ngIf="usernameWrong"> {{usernameWrongMessage}}</div>
+            </div>
+            <div class="main_group" [class.error]="passwordWrong">
+                <label for="password">Password</label>
+                <input type="password" name="password" [(ngModel)]="user.password" (blur)="PasswordValidate('blur')" (focus)="PasswordValidate('focus')" placeholder="Input password" readonly>
+                <div *ngIf="passwordWrong"> {{passwordWrongMessage}}</div>
+            </div>
+
+            <div class="main_group" [class.error]="firstNameWrong">
+                <label for="firstName">First Name</label>
+                <input type="text" name="firstName" [(ngModel)]="user.firstName" (blur)="FirstNameValidate('blur')" (focus)="FirstNameValidate('focus')" placeholder="Input your first name">
+                <div *ngIf="firstNameWrong"> {{firstNameWrongMessage}}</div>
+            </div>
+            <div class="main_group" [class.error]="lastNameWrong">
+                <label for="lastName">Last Name</label>
+                <input type="text" name="lastName" [(ngModel)]="user.lastName" (blur)="LastNameValidate('blur')" (focus)="LastNameValidate('focus')" placeholder="Input your last name">
+                <div *ngIf="lastNameWrong"> {{lastNameWrongMessage}}</div>
+            </div>
+
+            <div class="main_group" [class.error]="addressWrong">
+                <label for="address">Address</label>
+                <input type="text" name="address" [(ngModel)]="user.address" (blur)="AddressValidate('blur')" (focus)="AddressValidate('focus')" placeholder="Input your address">
+                <div *ngIf="addressWrong">{{addressWrongMessage}}</div>
+            </div>
+            <div class="main_group" [class.error]="phoneWrong">
+                <label for="phone">Phone</label>
+                <input type="text" name="phone" [(ngModel)]="user.phone" (blur)="PhoneValidate('blur')" (focus)="PhoneValidate('focus')" placeholder="Input your phone number">
+                <div *ngIf="phoneWrong"> {{phoneWrongMessage}}</div>
+            </div>
+
+            <div class="main_group" [class.error]="emailWrong">
+                <label for="emailAddress">Email</label>
+                <input type="email" name="emailAddress" [(ngModel)]="user.email" (blur)="EmailValidate('blur')" (focus)="EmailValidate('focus')" placeholder="Input your email">
+                <div *ngIf="emailWrong">{{emailWrongMessage}}</div>
+            </div>
+            <div class="main_group credit-card-group" [class.error]="creditCardWrong">
+                <label for="creditCard">Credit Card</label>
+                <div class="credit-card-input-container">
+                    <div style="display: flex; align-items: center; gap: 20px;">
+                        <input #creditCardInput type="text" name="creditCard" [(ngModel)]="user.creditCard" (blur)="CreditCardValidate('blur')" (focus)="CreditCardValidate('focus')" placeholder="Input your credit card" maxlength="19">
+                        <img *ngIf="showVisa" src="visa.png" alt="Visa" width="40" height="40">
+                        <img *ngIf="showMasterCard" src="mastercard.png" alt="MasterCard" width="40" height="40">
+                        <img *ngIf="showDiners" src="diners.png" alt="Diners" width="40" height="40">
+                    </div>
+                    <div class="credit-card-icon" *ngIf="creditCardWrong"> {{creditCardWrongMessage}}</div>
+
+                </div>
+            </div>
+
+
+            <div class="main_group">
+                <label>Gender</label>
+                <div class="radio-group">
+                    <label><input type="radio" name="gender" [(ngModel)] = "user.sex"  value="MALE"/> Male</label>
+                    <label><input type="radio" name="gender" [(ngModel)] = "user.sex" value="FEMALE"/> Female</label>
+                </div>
+            </div>
+
+            <div class="main_group">
+                <label>Visitor</label>
+                <div class="radio-group">
+                    <label><input type="radio" name="visitor" [(ngModel)] = "user.visitor" value="TOURIST"/> Tourist</label>
+                    <label><input type="radio" name="visitor" [(ngModel)] = "user.visitor" value="OWNER"/> Owner</label>
+                </div>
+            </div>
+
+            <div class="main_group">
+                <label for="fileUpload">Picture</label>
+                <input type="file" #fileInput id="fileUpload" name="image" (change)="onFileSelected($event)" accept=".jpg,.jpeg,.png" required class="upload-field" />
+            </div>
+
+            <div class="main_group">
+                <img *ngIf="pictureVisible" [src]="imageBase64" alt="Default image" width="80" height="80">
+            </div>
+        </div>
+         <button (click)="updateUser(user)">Update</button>
+
+      </table>
+</body>
+
+</html>
+<p>user-manage-profile works!</p>

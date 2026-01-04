@@ -1,0 +1,206 @@
+:host {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  height: 95vh;
+  padding: 20px;
+  box-sizing: border-box;
+  background-color: #f4f7f9;
+  overflow-y: auto;
+  width: 100%;
+}
+
+.page-container {
+  width: 100%;
+  box-sizing: border-box;
+}
+
+.form-container {
+  background: white;
+  width: 100%;
+  max-width: 800px;
+  margin: 0 auto;
+  border-radius: 16px;
+  padding: 30px 40px;
+  box-shadow: 0 10px 30px rgba(0, 0, 0, 0.1);
+  max-height: 100%;
+  overflow-y: auto;
+  box-sizing: border-box;
+}
+
+h2 {
+  text-align: center;
+  margin-top: 0;
+  margin-bottom: 30px;
+  color: #1e293b;
+  font-size: 1.8em;
+  font-weight: 600;
+}
+
+h3 {
+  margin-bottom: 15px;
+  color: #334155;
+  border-left: 4px solid #818cf8;
+  padding-left: 12px;
+  font-size: 1.1em;
+  font-weight: 600;
+}
+
+.form-section {
+  margin-bottom: 30px;
+  padding-bottom: 20px;
+  border-bottom: 1px solid #eef2f7;
+}
+
+.form-section:last-of-type {
+  margin-bottom: 0;
+  border-bottom: none;
+}
+
+.row {
+  display: flex;
+  gap: 20px;
+}
+
+.row .half {
+  flex: 1;
+}
+
+.grid-two {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 20px;
+}
+
+.grid-three {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  row-gap: 5px;
+  column-gap: 20px;
+}
+
+label {
+  display: block;
+  font-weight: 500;
+  color: #475569;
+  margin-bottom: 6px;
+  font-size: 0.9em;
+}
+
+input[type="text"] {
+  width: 100%;
+  padding: 10px 14px;
+  border: 1px solid #cbd5e1;
+  border-radius: 8px;
+  font-size: 1em;
+  color: #334155;
+  transition: all 0.2s ease;
+  box-sizing: border-box;
+}
+
+input[type="text"]:focus {
+  border-color: #6366f1;
+  box-shadow: 0 0 0 3px rgba(99, 102, 241, 0.15);
+  outline: none;
+}
+
+:host ::ng-deep .mat-mdc-form-field .mdc-text-field {
+  border-radius: 8px 8px 0 0 !important;
+}
+
+:host ::ng-deep .mat-mdc-form-field .mdc-text-field--filled {
+  background-color: #f8fafc !important;
+}
+
+:host ::ng-deep .mat-mdc-form-field .mdc-line-ripple {
+  background-color: #6366f1 !important;
+}
+
+.credit-card-input-container {
+  margin-bottom: 15px;
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 20px;
+  align-items: flex-start;
+}
+
+.credit-card-input-container label {
+  padding-top: 5px;
+}
+
+.card-icons {
+  position: absolute;
+  right: 10px;
+  top: 50%;
+  transform: translateY(-50%);
+  display: flex;
+}
+
+.card-icons img {
+  width: 28px;
+  height: auto;
+}
+
+.credit-card-icon {
+  font-size: 0.8em;
+  color: #ef4444;
+}
+
+.form-footer {
+  text-align: center;
+  padding-top: 10px;
+}
+
+button {
+  width: 100%;
+  max-width: 400px;
+  margin: 0 auto;
+  padding: 12px 20px;
+  background: linear-gradient(90deg, #6366f1, #818cf8);
+  color: white;
+  font-weight: 600;
+  font-size: 1.1em;
+  border: none;
+  border-radius: 10px;
+  cursor: pointer;
+  transition: all 0.3s ease;
+}
+
+button:hover {
+  transform: translateY(-3px);
+  box-shadow: 0 7px 20px rgba(99, 102, 241, 0.25);
+}
+
+@media (max-width: 768px) {
+  :host {
+    display: block;
+    height: auto;
+    align-items: flex-start;
+    padding: 0;
+  }
+
+  .form-container {
+    width: 100%;
+    margin: 0;
+    padding: 30px 20px;
+    overflow-y: visible;
+    border-radius: 0;
+    min-height: 100vh;
+  }
+
+  .row {
+    flex-direction: column;
+  }
+
+  .grid-two,
+  .grid-three,
+  .credit-card-input-container {
+    grid-template-columns: 1fr;
+  }
+
+  .form-footer {
+    text-align: center;
+    margin-left: 0;
+    padding-top: 10px;
+  }
+}

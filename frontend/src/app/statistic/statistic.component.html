@@ -1,0 +1,38 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Statistics</title>
+    <link href="https://unpkg.com/maplibre-gl@3.2.1/dist/maplibre-gl.css" rel="stylesheet" />
+</head>
+<body>
+  <div class="parent">
+    <div class="left-column">
+      <div *ngFor="let dataset1 of barChartData.datasets; let i = index">
+        <h3>{{ dataset1.label }}</h3>
+        <canvas baseChart
+                [data]="{
+                  labels: barChartLabels,
+                  datasets: [dataset1]
+                }"
+                [options]="barChartOptions"
+                [type]="'bar'">
+        </canvas>
+      </div>
+    </div>
+    <div class="right-column">
+      <div *ngFor="let dataset2 of pieChartData.datasets; let i = index">
+        <h3>{{ dataset2.label }}</h3>
+        <canvas baseChart
+                [data]="{
+                  labels: pieChartLabels,
+                  datasets: [dataset2]
+                }"
+                [options]="pieChartOptions"
+                [type]="'pie'">
+        </canvas>
+      </div>
+    </div>
+  </div>
+</body>
+</html>

@@ -1,0 +1,49 @@
+<nav>
+  <button class="menu-toggle" (click)="toggleMenu()">☰</button>
+
+  <div class="menu" [class.open]="menuOpen">
+    <!-- Owner meni -->
+    <ng-container *ngIf="isOwner">
+      <div class="navbar">
+      <a routerLink="/owner/Profile" (click)="toggleMenu()">Profile</a>
+      <a routerLink="/owner/Reservation" (click)="toggleMenu()">Reservation</a>
+      <a routerLink="/owner/Cottages" (click)="toggleMenu()">My Cottages</a>
+      <a routerLink="/owner/Statistic" (click)="toggleMenu()">Statistics</a>
+      <a routerLink="/owner/Change-Password" (click)="toggleMenu()">Change Password</a>
+      <a routerLink="/login-user" (click)="logout()">Logout</a>
+      </div>
+    </ng-container>
+
+    <!-- Tourist meni -->
+    <ng-container *ngIf="isTourist">
+      <div class="navbar">
+      <a routerLink="/tourist/Profile" (click)="toggleMenu()">Profile</a>
+      <a routerLink="/tourist/Cottages" (click)="toggleMenu()">Cottages</a>
+      <a routerLink="/tourist/My-Reservation" (click)="toggleMenu()">Reservation</a>
+      <a routerLink="/tourist/Change-Password" (click)="toggleMenu()">Change Password</a>
+      <a routerLink="/login-user" (click)="logout()">Logout</a>
+      </div>
+    </ng-container>
+
+    <!-- Admin meni -->
+    <ng-container *ngIf="isAdmin">
+      <div class="navbar">
+      <a routerLink="/admin/Profile" (click)="toggleMenu()">Profile</a>
+      <a routerLink="/admin/Manage-Users" (click)="toggleMenu()">Users manage</a>
+      <a routerLink="/admin/Manage-Cottages" (click)="toggleMenu()">Cottage manage</a>
+      <a routerLink="/admin/Change-Password" (click)="toggleMenu()">Change Password</a>
+      <a routerLink="/login-admin" (click)="logout()">Logout</a>
+      </div>
+    </ng-container>
+
+    <!-- Guest meni -->
+    <ng-container *ngIf="isGuest">
+      <div class="navbar">
+      <a routerLink="/login-user" (click)="logout()">Logout</a>
+      </div>
+    </ng-container>
+  </div>
+</nav>
+
+<router-outlet></router-outlet>
+

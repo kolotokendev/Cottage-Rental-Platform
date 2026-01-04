@@ -1,0 +1,64 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>User manager</title>
+</head>
+<body>
+
+<div class="user-manager-container">
+    <h2>User Management</h2>
+
+    <div class="filter-row">
+        <input [(ngModel)]="filterUsername" placeholder="Username" (input)="applyColumnFilter(filterUsername, 'username')" />
+        <input [(ngModel)]="filterFirstname" placeholder="First name" (input)="applyColumnFilter(filterFirstname, 'firstname')" />
+        <input [(ngModel)]="filterLastname" placeholder="Last name" (input)="applyColumnFilter(filterLastname, 'lastname')" />
+        <input [(ngModel)]="filterAddress" placeholder="Address" (input)="applyColumnFilter(filterAddress, 'address')" />
+    </div>
+
+    <div class="table-wrapper">
+        <table mat-table [dataSource]="dataSource" matSort>
+
+            <ng-container matColumnDef="username">
+                <th style="background-color: #e2e8f0" mat-header-cell *matHeaderCellDef mat-sort-header>Username</th>
+                <td mat-cell *matCellDef="let element">{{ element.username }}</td>
+            </ng-container>
+
+            <ng-container matColumnDef="firstname">
+                <th style="background-color: #e2e8f0" mat-header-cell *matHeaderCellDef mat-sort-header>Firstname</th>
+                <td mat-cell *matCellDef="let element">{{ element.firstname }}</td>
+            </ng-container>
+
+            <ng-container matColumnDef="lastname">
+                <th style="background-color: #e2e8f0" mat-header-cell *matHeaderCellDef mat-sort-header>Lastname</th>
+                <td mat-cell *matCellDef="let element">{{ element.lastname }}</td>
+            </ng-container>
+
+            <ng-container matColumnDef="address">
+                <th style="background-color: #e2e8f0" mat-header-cell *matHeaderCellDef mat-sort-header>Address</th>
+                <td mat-cell *matCellDef="let element">{{ element.address }}</td>
+            </ng-container>
+
+            <ng-container matColumnDef="view">
+                <th style="background-color: #e2e8f0" mat-header-cell *matHeaderCellDef>Details</th>
+                <td mat-cell *matCellDef="let element">
+                    <button mat-stroked-button color="primary" (click)="onView(element.username)">Details</button>
+                </td>
+            </ng-container>
+
+            <ng-container matColumnDef="details">
+                <th style="background-color: #e2e8f0" mat-header-cell *matHeaderCellDef>Status</th>
+                <td mat-cell *matCellDef="let element">
+                    <button mat-flat-button class="btn-activate" *ngIf="!element.activated" (click)="changeStatus(element.username, 'ACTIVE')">Activate</button>
+                    <button mat-flat-button class="btn-deactivate" *ngIf="element.activated" (click)="changeStatus(element.username, 'DEACTIVE')">Deactivate</button>
+                </td>
+            </ng-container>
+
+            <tr mat-header-row *matHeaderRowDef="displayedColumns; sticky: true"></tr>
+            <tr mat-row *matRowDef="let row; columns: displayedColumns;" [ngClass]="getRowClass(row)"></tr>
+        </table>
+    </div>
+</div>
+
+</body>
+</html>

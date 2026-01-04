@@ -1,0 +1,110 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Cottage</title>
+    <link href="https://unpkg.com/maplibre-gl@3.2.1/dist/maplibre-gl.css" rel="stylesheet" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+</head>
+<body>
+
+<div class="parent">
+    <div class="left-column">
+        <div class="comments card">
+            <div class="filter-row">
+                <p>Filter:</p>
+                <input [(ngModel)]="filterComment" placeholder="Comment" (input)="applyColumnFilter(filterComment, 'comment')"/>
+                <input [(ngModel)]="filterRating" placeholder="Rating" (input)="applyColumnFilter(filterRating, 'rating')"/>
+            </div>
+            <div class="comment-table-wrapper">
+                <table mat-table [dataSource]="dataSource" matSort>
+                    <ng-container matColumnDef="comment">
+                        <th mat-header-cell *matHeaderCellDef mat-sort-header style="width: 80%">Comment</th>
+                        <td mat-cell *matCellDef="let element" style="width: 80%">{{ element.comment }}</td>
+                    </ng-container>
+                    <ng-container matColumnDef="rating">
+                        <th mat-header-cell *matHeaderCellDef mat-sort-header>Rating</th>
+                        <td mat-cell *matCellDef="let element">
+                            <div class="stars-row">
+                                <ng-container *ngFor="let star of getStars(element.rating)">
+                                    <mat-icon class="star-filled">star</mat-icon>
+                                </ng-container>
+                                <ng-container *ngFor="let empty of getEmptyStars(element.rating)">
+                                    <mat-icon class="star-empty">star_border</mat-icon>
+                                </ng-container>
+                            </div>
+                        </td>
+                    </ng-container>
+                    <tr mat-header-row *matHeaderRowDef="displayedColumns"></tr>
+                    <tr mat-row *matRowDef="let row; columns: displayedColumns;"></tr>
+                </table>
+            </div>
+        </div>
+    </div>
+
+    <div class="middle-column">
+        <div class="cottage-details card">
+            <h3>Cottage details</h3>
+            <form class="main_form">
+                <div class="main-group">
+                    <label for="ownerid">Owner ID</label>
+					<input type="text" name="ownerid" [(ngModel)] = "cottage.ownerId" placeholder="Input ownerid"readonly>
+                </div>
+                <div class="main-group">
+                    <label for="ownerid">Cottage name</label>
+					<input type="text" name="name" [(ngModel)] = "cottage.name" placeholder="Input ownerid" readonly>
+                </div>
+                <div class="main-group">
+                     <label for="ownerid">Place, City</label>
+					<input type="text" name="place" [(ngModel)] = "cottage.place" placeholder="Input ownerid" readonly>
+                </div>
+				<div class="main-group">
+                    <label for="ownerid">Services</label>
+					<input type="text" name="services" [(ngModel)] = "cottage.services" placeholder="Input ownerid" readonly>
+                </div>
+                <div class="main-group">
+                    <label for="phone">Phone number</label>
+					<input type="text" name="phone" [(ngModel)] = "cottage.phone" placeholder="Input phone number" readonly>
+                </div>
+				<div class="main-group">
+                    <label for="ownerid">Summer cost per night</label>
+					<input type="text" name="ost-summe" [(ngModel)] = "cottage.priceOnSeason" placeholder="Input ownerid" readonly>
+                </div>
+				<div class="main-group">
+                    <label for="ownerid">Winter cost per night</label>
+					<input type="text" name="cost-winter" [(ngModel)] = "cottage.priceOffSeason" placeholder="Input ownerid" readonly>
+                </div>
+				<div class="main-group">
+                    <label for="ownerid">Longitude</label>
+					<input type="text" name="longitude" [(ngModel)] = "cottage.longitude" placeholder="Input ownerid" readonly>
+                </div>
+				<div class="main-group">
+                    <label for="ownerid">Latitude</label>
+					<input type="text" name="latitude" [(ngModel)] = "cottage.latitude" placeholder="Input ownerid" readonly>
+                </div>
+                 </form>
+        </div>
+        <div class="gallery card">
+            <h3>Gallery</h3>
+            <div class="image-scroller">
+                <div class="image-box" *ngFor="let img of galleryImages" (click)="openFullScreenImage(img)">
+                    <img [src]="img" alt="Picture" />
+                </div>
+            </div>
+
+        </div>
+        <div class="reservation">
+            <button (click)="makeReservation()">Make Reservation</button>
+        </div>
+    </div>
+
+    <div class="right-column">
+        <div class="location card">
+            <div id="map"></div>
+        </div>
+    </div>
+</div>
+
+</body>
+</html>

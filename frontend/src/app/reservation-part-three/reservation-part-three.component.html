@@ -1,0 +1,34 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <title>Make Reservation</title>
+    <link href="https://unpkg.com/maplibre-gl@3.2.1/dist/maplibre-gl.css" rel="stylesheet" />
+</head>
+
+<body>
+    <div class="reservation-container">
+        <div class="calendar-section">
+            <full-calendar *ngIf="calendarVisible" [options]="calendarOptions"></full-calendar>
+        </div>
+
+        <div class="form-section">
+            <h2>Make reservation</h2>
+            <table class="reservation-form">
+                <div class="form-group">
+                    <label for="totalPerson">Person</label>
+                    <input type="number" name="totalPerson" min="1" max="100" step="1" required [(ngModel)]="totalPerson" placeholder="Enter number of adults">
+                </div>
+                <div class="form-group">
+                    <label for="totalChild">Child</label>
+                    <input type="number" name="totalChild" min="1" max="100" step="1" required [(ngModel)]="totalChild" placeholder="Enter number of children">
+                </div>
+
+                <button type="button" (click)="makeReservation()">Make Reservation</button>
+              </table>
+        </div>
+    </div>
+</body>
+
+</html>

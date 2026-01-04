@@ -1,0 +1,83 @@
+:host {
+    display: block;
+    height: 95vh; /* Ostavlja prostor za meni iznad */
+    box-sizing: border-box;
+    background-color: #f4f7f9; /* Dodajemo suptilnu pozadinu */
+}
+
+.parent {
+    display: grid;
+    /* Dve jednake kolone za desktop */
+    grid-template-columns: 1fr 1fr;
+    grid-template-areas: "left-column right-column";
+    gap: 20px;
+    padding: 20px;
+    height: 100%;
+    width: 100%;
+    box-sizing: border-box;
+}
+
+.left-column, .right-column {
+    display: flex;
+    flex-direction: column;
+    gap: 20px;
+    /* Ključno za desktop: svaka kolona se skroluje za sebe */
+    overflow-y: auto;
+}
+
+/* IZMENA 1: Pravilo za "karticu" sada centrira sadržaj */
+.parent > div > div {
+    background: #ffffff;
+    border-radius: 8px;
+    padding: 20px;
+    box-shadow: 0 4px 6px rgba(0, 0, 0, 0.05);
+    border: 1px solid #e2e8f0;
+    flex-shrink: 0;
+    /* Dodato da bi se sadržaj (naslov i grafikon) centrirao */
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+}
+
+h3 {
+    margin-top: 0;
+    margin-bottom: 15px;
+    font-size: 1.2em;
+    color: #334155;
+    text-align: center;
+}
+
+canvas {
+    max-width: 100%;
+    height: auto !important;
+}
+
+/* IZMENA 2: Pravilo za veličinu sada važi za OBE kolone */
+.left-column canvas,
+.right-column canvas {
+    /* Ograničavamo maksimalnu veličinu samog grafikona */
+    max-width: 400px;
+    max-height: 400px;
+}
+/* Staro pravilo koje je važilo samo za desnu kolonu je obrisano. */
+
+
+/* --- RESPONSIVE DEO --- */
+
+@media (max-width: 800px) {
+    :host, .parent {
+        height: auto;
+    }
+
+    .parent {
+        grid-template-columns: 1fr;
+        grid-template-areas:
+            "left-column"
+            "right-column";
+        padding: 10px;
+    }
+
+    .left-column, .right-column {
+        overflow-y: visible;
+    }
+}

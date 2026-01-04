@@ -1,0 +1,147 @@
+/* --- Glavni stil komponente (:host) --- */
+/* KORISTIMO !important DA NATERALO CENTRIRANJE */
+:host {
+    display: flex !important;
+    justify-content: center !important;
+    align-items: center !important;
+    height: 95vh;
+    padding: 20px;
+    box-sizing: border-box;
+    background-color: #f4f7f9;
+}
+
+/* --- Glavni kontejner "kartica" --- */
+.reservation-container {
+    display: grid;
+    grid-template-columns: 3fr 1fr;
+    gap: 30px;
+    width: 100%;
+    max-width: 1100px;
+    height: 100%;
+    max-height: 700px;
+    background: #ffffff;
+    border-radius: 16px;
+    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.1);
+    padding: 30px;
+    border: 1px solid rgba(255, 255, 255, 0.2);
+}
+
+/* --- Leva kolona: Kalendar --- */
+.calendar-section {
+    display: flex;
+    border-radius: 12px;
+    overflow: hidden;
+    border: 1px solid #e2e8f0;
+}
+.calendar-section full-calendar {
+    width: 100%;
+    height: 100%;
+}
+:host ::ng-deep .fc-button {
+    background: #f1f5f9 !important;
+    border: 1px solid #e2e8f0 !important;
+    color: #334155 !important;
+    box-shadow: none !important;
+    transition: background-color 0.2s ease;
+}
+:host ::ng-deep .fc-button:hover {
+    background: #e2e8f0 !important;
+}
+:host ::ng-deep .fc-toolbar-title {
+    font-size: 1.2em !important;
+    color: #1e293b;
+}
+
+/* --- Desna kolona: Forma --- */
+.form-section {
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    padding: 0 15px;
+}
+.form-section h2 {
+    margin-top: 0;
+    margin-bottom: 30px;
+    text-align: center;
+    color: #1e293b;
+}
+.reservation-form {
+    display: flex;
+    flex-direction: column;
+    gap: 25px;
+}
+.form-group {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+}
+
+/* --- Unapređen stil za polja, labele i dugme --- */
+label {
+    font-weight: 500;
+    font-size: 0.85em;
+    color: #475569;
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+}
+
+input[type="number"] {
+    padding: 12px 15px;
+    border: 1px solid #cbd5e1;
+    border-radius: 8px;
+    background: #f8fafc;
+    font-size: 1em;
+    color: #334155;
+    transition: all 0.2s ease;
+}
+input[type="text"]:focus {
+    border-color: #4f46e5;
+    box-shadow: 0 0 0 3px rgba(79, 70, 229, 0.15);
+    outline: none;
+    background: #fff;
+}
+
+body {
+    max-height: fit-content;
+}
+
+button {
+    width: 100%;
+    padding: 14px 16px;
+    border: none;
+    border-radius: 10px;
+    background-color: #4f46e5;
+    color: #fff;
+    font-size: 1em;
+    font-weight: 600;
+    cursor: pointer;
+    transition: all 0.2s ease-in-out;
+    margin-top: 10px;
+}
+button:hover {
+    background-color: #4338ca;
+    transform: translateY(-2px);
+    box-shadow: 0 4px 15px rgba(79, 70, 229, 0.2);
+}
+
+/* --- Responzivnost --- */
+@media (max-width: 900px) {
+    :host {
+        height: auto;
+        align-items: flex-start;
+    }
+    .reservation-container {
+        grid-template-columns: 1fr;
+        height: auto;
+        width: 95%;
+        margin-top: 20px;
+        margin-bottom: 20px;
+        gap: 20px;
+    }
+    .calendar-section {
+        height: 450px;
+    }
+    .form-section {
+        padding: 10px 0;
+    }
+}

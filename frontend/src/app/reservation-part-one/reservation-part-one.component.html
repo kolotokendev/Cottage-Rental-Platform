@@ -1,0 +1,68 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Cottages</title>
+</head>
+<body>
+
+<div class="content-container">
+
+    <div class="filter-row">
+        <p>Filter</p>
+        <input [(ngModel)]="filterName" placeholder="Name" (input)="applyColumnFilter(filterName, 'name')" />
+        <input [(ngModel)]="filterPlace" placeholder="Place" (input)="applyColumnFilter(filterPlace, 'place')" />
+    </div>
+
+    <div class="table-wrapper">
+        <table mat-table [dataSource]="dataSource" matSort class="mat-elevation-z8">
+
+            <ng-container matColumnDef="name">
+                <th style="background-color: #e2e8f0;  width:20%;" *matHeaderCellDef mat-sort-header>Name</th>
+                <td mat-cell *matCellDef="let element" style="width:20%;">
+                    <a class="table-link" [routerLink]="['/tourist/Cottage/', element.id]" (click) = "setToken()">{{ element.name }}</a>
+                </td>
+            </ng-container>
+
+            <ng-container matColumnDef="place">
+                <th style="background-color: #e2e8f0; width:20%;" mat-header-cell *matHeaderCellDef mat-sort-header>Place</th>
+                <td mat-cell *matCellDef="let element"  style="width:20%;">{{ element.place }}</td>
+            </ng-container>
+
+            <ng-container matColumnDef="priceOnSeason">
+                <th style="background-color: #e2e8f0;  width:15%;" mat-header-cell *matHeaderCellDef mat-sort-header>Price On Season Person/Day &euro; </th>
+                <td mat-cell *matCellDef="let element" style="width:15%;">{{ element.priceOnSeason }}</td>
+            </ng-container>
+            <ng-container matColumnDef="priceOffSeason">
+                <th style="background-color: #e2e8f0;  width:15%;" mat-header-cell *matHeaderCellDef mat-sort-header>Price Off Season Person/Day &euro;</th>
+                <td mat-cell *matCellDef="let element" style="width:15%;">{{ element.priceOffSeason }}</td>
+            </ng-container>
+
+            <ng-container matColumnDef="rating">
+                <th style="background-color: #e2e8f0;  width:20%;" mat-header-cell *matHeaderCellDef mat-sort-header>Rating</th>
+                <td mat-cell *matCellDef="let element" style="width:20%;">
+                    <div class="rating-cell-content">
+                        <div class="rating-text">
+                            <ng-container *ngIf="element.rating == 0">No rating</ng-container>
+                            <ng-container *ngIf="element.rating != 0">Rating {{ element.rating | number:'1.2-2' }}</ng-container>
+                        </div>
+                        <div class="stars-row">
+                            <ng-container *ngFor="let star of getStars(element.rating)">
+                                <mat-icon class="star-filled">star</mat-icon>
+                            </ng-container>
+                            <ng-container *ngFor="let empty of getEmptyStars(element.rating)">
+                                <mat-icon class="star-empty">star_border</mat-icon>
+                            </ng-container>
+                        </div>
+                    </div>
+                </td>
+            </ng-container>
+
+            <tr mat-header-row *matHeaderRowDef="displayedColumns"></tr>
+            <tr mat-row *matRowDef="let row; columns: displayedColumns;"></tr>
+        </table>
+    </div>
+</div>
+
+</body>
+</html>

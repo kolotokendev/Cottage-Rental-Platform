@@ -1,0 +1,157 @@
+/* --- Globalni stil i pozadina --- */
+:host {
+    display: block;
+    height: 95vh;
+    box-sizing: border-box;
+    background-color: #f4f7f9;
+}
+
+/* --- Glavni Grid raspored --- */
+.parent {
+    display: grid;
+    grid-template-columns: 4fr 3fr 3fr;
+    gap: 20px;
+    padding: 20px;
+    height: 100%;
+    box-sizing: border-box;
+}
+
+/* --- Stil kolona --- */
+.left-column, .middle-column, .right-column {
+    display: flex;
+    flex-direction: column;
+    gap: 20px;
+    overflow-y: auto;
+}
+
+/* --- Opšti stil za sve "kartice" --- */
+.card {
+    background: #ffffff;
+    border-radius: 12px;
+    padding: 25px; /* Povećan padding za bolji izgled */
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.07);
+    border: 1px solid #e2e8f0;
+    display: flex;
+    flex-direction: column;
+}
+
+/* --- Leva kolona: Komentari --- */
+.comments {
+    flex-grow: 1;
+}
+.filter-row {
+    display: flex;
+    gap: 15px;
+    margin-bottom: 15px;
+    flex-shrink: 0;
+}
+.filter-row input {
+    flex: 1; padding: 8px 12px; border-radius: 8px; border: 1px solid #ccc;
+}
+.comment-table-wrapper {
+    flex-grow: 1;
+    overflow-y: auto;
+}
+
+/* --- Srednja kolona: Detalji, Galerija, Rezervacija --- */
+
+/* --- Unapređen stil za Cottage Details --- */
+.cottage-details {
+    /* Uklonili smo fiksnu visinu, neka se prilagodi sadržaju */
+    flex-shrink: 0;
+}
+.cottage-details h3 {
+    margin: 0 0 25px 0;
+    font-size: 1.3em;
+    color: #1e293b;
+    border-bottom: 1px solid #e2e8f0;
+    padding-bottom: 15px;
+}
+.cottage-details .main_form {
+    display: flex;
+    flex-direction: column;
+    gap: 16px; /* Povećan razmak između redova */
+}
+.cottage-details .main-group {
+    display: grid;
+    grid-template-columns: 1fr 2fr;
+    align-items: center;
+    gap: 15px;
+}
+.cottage-details label {
+    text-align: left;
+    font-weight: 500;
+    color: #64748b; /* Malo svetlija boja za bolji kontrast */
+    font-size: 0.85em;
+    text-transform: uppercase; /* Elegantniji izgled */
+    letter-spacing: 0.5px;
+}
+.cottage-details input[readonly] {
+    width: 100%;
+    padding: 10px 0; /* Povećan padding */
+    font-size: 0.95em;
+    color: #334155; /* Tamniji tekst za podatke */
+    background: transparent; /* Providna pozadina */
+    border: none; /* Uklonjen okvir */
+    border-bottom: 1px solid #e2e8f0; /* Samo donja linija */
+    outline: none; /* Uklonjen outline na fokus */
+    cursor: default; /* Kursor pokazuje da nije za unos */
+}
+
+.gallery {
+    flex-grow: 1; /* Galerija zauzima sav preostali prostor */
+    min-height: 150px;
+}
+.gallery h3 { margin: 0 0 15px 0; font-size: 1.3em; }
+.gallery .image-scroller { display: flex; gap: 10px; overflow-x: auto; overflow-y:hidden; padding-bottom: 10px; }
+.gallery .image-box { flex: 0 0 120px; height: 90px; }
+.gallery .image-box img { width: 100%; height: 100%; object-fit: cover; border-radius: 8px; }
+
+.reservation { margin-top: auto; }
+.reservation button {
+    width: 100%; padding: 12px; border-radius: 8px; border: none; font-weight: 500;
+    cursor: pointer; background-color: #28a745; color: #fff; font-size: 1em;
+}
+
+/* --- Desna kolona: Mapa --- */
+.location {
+    flex-grow: 1;
+    padding: 10px;
+}
+#map {
+    width: 100%;
+    height: 100%;
+    border-radius: 8px;
+}
+
+/* --- Opšti stilovi za tabelu i zvezdice --- */
+table { width: 100%; border-collapse: collapse; }
+th, td { padding: 12px 15px; text-align: left; border-bottom: 1px solid #eef2f7; }
+th { background-color: #f8f9fa; font-weight: 600; }
+.stars-row { display: flex; }
+.star-filled { color: #facc15; }
+.star-empty { color: #cbd5e1; }
+
+/* --- Responzivnost --- */
+@media (max-width: 768px) {
+    :host, .parent {
+        height: auto;
+    }
+    .parent {
+        display: flex;
+        flex-direction: column;
+        align-items: stretch;
+    }
+    .left-column, .middle-column, .right-column {
+        overflow-y: visible;
+    }
+    .filter-row {
+        flex-direction: column;
+        align-items: stretch;
+    }
+    .location {
+       height: 400px;
+       overflow-y: visible;
+    }
+
+}

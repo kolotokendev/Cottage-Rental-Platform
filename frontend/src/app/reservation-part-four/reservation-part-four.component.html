@@ -1,0 +1,109 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <title>Reservation Confirmation</title>
+    <link rel="stylesheet" href="reservation-part-four.component.css">
+    <link href="https://unpkg.com/maplibre-gl@3.2.1/dist/maplibre-gl.css" rel="stylesheet" />
+</head>
+
+<body>
+    <div class="page-container">
+        <div class="form-container">
+
+            <h2>Confirm Reservation</h2>
+
+            <!-- Reservation Dates -->
+            <div class="form-section">
+                <h3>Reservation Dates</h3>
+                <div class="row">
+                    <mat-form-field appearance="fill" class="half">
+                        <mat-label>Start Date</mat-label>
+                        <input matInput [owlDateTimeTrigger]="dtStart" [owlDateTime]="dtStart" [(ngModel)]="reservationDataTimeStart" />
+                        <owl-date-time #dtStart></owl-date-time>
+                    </mat-form-field>
+
+                    <mat-form-field appearance="fill" class="half">
+                        <mat-label>End Date</mat-label>
+                        <input matInput [owlDateTimeTrigger]="dtEnd" [owlDateTime]="dtEnd" [(ngModel)]="reservationDataTimeEnd" />
+                        <owl-date-time #dtEnd></owl-date-time>
+                    </mat-form-field>
+                </div>
+            </div>
+
+            <!-- Cottage Info -->
+            <div class="form-section">
+                <h3>Cottage Details</h3>
+                <div class="grid-three">
+                    <div>
+                        <label>Cottage Name</label>
+                        <input type="text" [(ngModel)]="cottageName" readonly>
+                    </div>
+                    <div>
+                        <label>Cottage Place</label>
+                        <input type="text" [(ngModel)]="cottagePlace" readonly>
+                    </div>
+                    <div>
+                        <label>Cost (Summer)</label>
+                        <input type="text" [(ngModel)]="priceOnSeason" readonly>
+                    </div>
+                    <div>
+                        <label>Cost (Winter)</label>
+                        <input type="text" [(ngModel)]="priceOffSeason" readonly>
+                    </div>
+                    <div>
+                        <label>Adults</label>
+                        <input type="text" [(ngModel)]="totalPerson" readonly>
+                    </div>
+                    <div>
+                        <label>Children</label>
+                        <input type="text" [(ngModel)]="totalChild" readonly>
+                    </div>
+                    <div>
+                        <label>Total Price</label>
+                        <input type="text" [(ngModel)]="invoice" readonly>
+                    </div>
+                </div>
+            </div>
+
+            <!-- User Info -->
+            <div class="form-section">
+                <h3>Personal Information</h3>
+                <div class="grid-two">
+                    <div>
+                        <label>First Name</label>
+                        <input type="text" [(ngModel)]="currentFirstName" readonly>
+                    </div>
+                    <div>
+                        <label>Last Name</label>
+                        <input type="text" [(ngModel)]="currentLastName" priceOnSeason readonly>
+                    </div>
+                </div>
+
+                <div class="credit-card-input-container grid-two">
+                    <div class="credit-card-wrapper">
+                        <label>Credit Card</label>
+                        <div style="display: flex; align-items: center; gap: 20px;">
+                            <input #creditCardInput type="text" [(ngModel)]="currentCreditCard" (blur)="CreditCardValidate('blur')" (focus)="CreditCardValidate('focus')" placeholder="Input your credit card" maxlength="19">
+                            <img *ngIf="showVisa" src="visa.png" alt="Visa" width="40" height="40">
+                            <img *ngIf="showMasterCard" src="mastercard.png" alt="MasterCard" width="40" height="40">
+                            <img *ngIf="showDiners" src="diners.png" alt="Diners" width="40" height="40">
+                        </div>
+                        <div class="credit-card-icon" *ngIf="creditCardWrong">{{creditCardWrongMessage}}</div>
+                    </div>
+                    <div class="addition_info">
+                        <label>Additional Request</label>
+                        <input type="text" [(ngModel)]="additionalRequest">
+                    </div>
+                </div>
+            </div>
+
+            <div class="form-footer">
+                <button (click)="addReservation()">Confirm Reservation</button>
+            </div>
+        </div>
+    </div>
+</body>
+
+</html>

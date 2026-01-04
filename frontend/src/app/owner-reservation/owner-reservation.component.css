@@ -1,0 +1,112 @@
+.row-red{
+  background-color: #f19494;
+}
+.row-yellow{
+  background-color: #f3f025;
+}
+.row-green{
+  background-color: #5bec18;
+}
+
+:host {
+    display: block;
+    height: 95vh;
+    box-sizing: border-box;
+    background-color: #f4f7f9;
+}
+
+.parent-container {
+    display: grid;
+    grid-template-columns: 2fr 1fr;
+    gap: 20px;
+    padding: 20px;
+    height: 100%;
+    box-sizing: border-box;
+}
+
+.left-column, .calendar-section {
+    background: #ffffff;
+    border-radius: 8px;
+    padding: 20px;
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.08);
+    overflow: hidden;
+    display: flex;
+    flex-direction: column;
+}
+
+.filter-row {
+    margin-bottom: 20px;
+    display: flex;
+    align-items: center;
+    gap: 15px;
+    flex-shrink: 0;
+}
+.filter-row p {
+    margin: 0;
+    font-weight: 500;
+}
+.filter-row input {
+    padding: 8px 12px;
+    border: 1px solid #ced4da;
+    border-radius: 6px;
+}
+
+.table-wrapper {
+    flex-grow: 1;
+    overflow-y: auto;
+}
+
+.mat-elevation-z8 {
+    box-shadow: none !important;
+}
+table {
+    width: 100%;
+}
+.mat-mdc-header-cell {
+    font-weight: bold;
+    font-size: 0.9em;
+}
+
+.calendar-section {
+    padding: 10px;
+}
+full-calendar {
+    flex-grow: 1;
+    height: 100%;
+}
+
+
+.mat-column-action button {
+    width: 100%;
+    padding: 8px 12px;
+
+    background-color: lightskyblue;
+    color: white;
+
+    border: none;
+    border-radius: 5px;
+    font-weight: 500;
+    cursor: pointer;
+
+    transition: background-color 0.2s ease-in-out;
+}
+
+.mat-column-action button:hover {
+    background-color: #c82333;
+}
+
+
+@media (max-width: 900px) {
+    :host {
+        height: auto;
+    }
+
+    .parent-container {
+        grid-template-columns: 1fr;
+    }
+
+    .filter-row {
+        flex-direction: column;
+        align-items: stretch;
+    }
+}

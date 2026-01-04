@@ -1,0 +1,104 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Reservation</title>
+</head>
+<body>
+
+<div class="page-container">
+
+    <div class="table-card">
+        <h2>Active reservations</h2>
+        <div class="filter-row">
+            <p>Filter</p>
+            <input [(ngModel)]="filterName" placeholder="Name" (input)="applyColumnFilterActive(filterName, 'name')"/>
+            <input [(ngModel)]="filterPlace" placeholder="Place" (input)="applyColumnFilterActive(filterPlace, 'place')"/>
+        </div>
+        <div class="table-wrapper">
+            <table mat-table [dataSource]="dataSourceActive" matSort #sort1="matSort">
+                <ng-container matColumnDef="start">
+                    <th style="background-color: #e2e8f0" mat-header-cell *matHeaderCellDef mat-sort-header>Start</th>
+                    <td mat-cell *matCellDef="let element">{{ element.start | date:'yyyy-MM-dd HH:mm'}}</td>
+                </ng-container>
+                <ng-container matColumnDef="end">
+                    <th style="background-color: #e2e8f0" mat-header-cell *matHeaderCellDef mat-sort-header>End</th>
+                    <td mat-cell *matCellDef="let element">{{ element.end | date:'yyyy-MM-dd HH:mm'}}</td>
+                </ng-container>
+                <ng-container matColumnDef="name">
+                    <th style="background-color: #e2e8f0" mat-header-cell *matHeaderCellDef mat-sort-header>Name</th>
+                    <td mat-cell *matCellDef="let element">{{ element.name }}</td>
+                </ng-container>
+                <ng-container matColumnDef="place">
+                    <th style="background-color: #e2e8f0" mat-header-cell *matHeaderCellDef mat-sort-header>Place</th>
+                    <td mat-cell *matCellDef="let element">{{ element.place }}</td>
+                </ng-container>
+                <ng-container matColumnDef="reject">
+                    <th style="background-color: #e2e8f0" mat-header-cell *matHeaderCellDef>Cancel</th>
+                    <td mat-cell *matCellDef="let element">
+                        <button class="btn btn-reject" *ngIf="element.reject == 1" (click)="reject(element)">Cancel</button>
+                    </td>
+                </ng-container>
+
+                <tr mat-header-row *matHeaderRowDef="displayedColumnsActive"></tr>
+                <tr mat-row *matRowDef="let row; columns: displayedColumnsActive;" [ngClass]="getRowClass(row)"></tr>
+            </table>
+        </div>
+    </div>
+
+
+    <div class="table-card">
+        <h2>Reservations history</h2>
+        <div class="filter-row">
+            <p>Filter</p>
+            <input [(ngModel)]="filterCottageName" placeholder="Name" (input)="applyColumnFilterPassive(filterCottageName, 'name')" />
+            <input [(ngModel)]="filterComment" placeholder="Comment"  (input)="applyColumnFilterPassive(filterComment, 'comment')"/>
+        </div>
+        <div class="table-wrapper">
+            <table mat-table [dataSource]="dataSourcePassive" matSort #sort2="matSort">
+                <ng-container matColumnDef="start">
+                    <th style="background-color: #e2e8f0" mat-header-cell *matHeaderCellDef mat-sort-header>Start</th>
+                    <td mat-cell *matCellDef="let element">{{ element.start | date:'yyyy-MM-dd HH:mm'}}</td>
+                </ng-container>
+                <ng-container matColumnDef="name">
+                    <th style="background-color: #e2e8f0" mat-header-cell *matHeaderCellDef mat-sort-header>Name</th>
+                    <td mat-cell *matCellDef="let element">{{ element.name }}</td>
+                </ng-container>
+                <ng-container matColumnDef="comment">
+                    <th style="background-color: #e2e8f0" mat-header-cell *matHeaderCellDef mat-sort-header>Comment</th>
+                    <td mat-cell *matCellDef="let element">{{ element.comment }}</td>
+                </ng-container>
+                <ng-container matColumnDef="rating">
+                    <th style="background-color: #e2e8f0" mat-header-cell *matHeaderCellDef mat-sort-header>Rating</th>
+                    <td mat-cell *matCellDef="let element">
+                        <div class="rating-cell-content">
+                            <div class="rating-text" *ngIf="element.rating != 0">Rating: {{ element.rating }}</div>
+                            <div class="rating-text" *ngIf="element.rating == 0">No rating</div>
+                            <div class="stars-row">
+                                <ng-container *ngFor="let star of getStars(element.rating)">
+                                    <mat-icon class="star-filled">star</mat-icon>
+                                </ng-container>
+                                <ng-container *ngFor="let empty of getEmptyStars(element.rating)">
+                                    <mat-icon class="star-empty">star_border</mat-icon>
+                                </ng-container>
+                            </div>
+                        </div>
+                    </td>
+                </ng-container>
+                <ng-container matColumnDef="addComent">
+                   <th style="background-color: #e2e8f0" mat-header-cell *matHeaderCellDef>Action</th>
+                   <td mat-cell *matCellDef="let element">
+                       <button class="btn btn-add" *ngIf="element.status == 'ACCEPT' && element.comment == null" (click)="addComent(element)">Add</button>
+                   </td>
+                </ng-container>
+
+                <tr mat-header-row *matHeaderRowDef="displayedColumnsPasive"></tr>
+                <tr mat-row *matRowDef="let row; columns: displayedColumnsPasive;"></tr>
+            </table>
+        </div>
+    </div>
+
+</div>
+
+</body>
+</html>

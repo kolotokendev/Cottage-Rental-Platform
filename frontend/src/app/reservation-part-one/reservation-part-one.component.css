@@ -1,0 +1,145 @@
+:host {
+    display: block;
+    height: 95vh;
+    padding: 30px;
+    box-sizing: border-box;
+    background-color: #f4f7f9;
+    overflow-y: auto;
+}
+
+.content-container {
+    width: 100%;
+    max-width: 1200px;
+    margin: 0 auto;
+    background: #ffffff;
+    border-radius: 12px;
+    box-shadow: 0 8px 25px rgba(0, 0, 0, 0.08);
+    overflow: hidden;
+    display: flex;
+    flex-direction: column;
+}
+
+.filter-row {
+    display: flex;
+    gap: 15px;
+    padding: 20px;
+    border-bottom: 1px solid #eef2f7;
+    align-items: center;
+    flex-shrink: 0;
+}
+.filter-row p {
+    margin: 0;
+    font-weight: 500;
+    color: #334155;
+}
+.filter-row input {
+    flex-grow: 1;
+    padding: 10px 14px;
+    border-radius: 8px;
+    border: 1px solid #ddd;
+    font-size: 0.95em;
+    transition: all 0.3s ease;
+}
+.filter-row input:focus {
+    border-color: #4da6ff;
+    box-shadow: 0 0 0 3px rgba(77, 166, 255, 0.15);
+    outline: none;
+}
+
+.table-wrapper {
+    overflow-y: auto;
+}
+
+table {
+    width: 100%;
+    border-collapse: collapse;
+}
+
+/* Opšta pravila za ćelije */
+th, td {
+    padding: 16px 20px;
+    text-align: left;
+    border-bottom: 1px solid #eef2f7;
+}
+tr:last-child td {
+    border-bottom: none;
+}
+
+/* Precizno pravilo za heder */
+.mat-mdc-header-cell {
+    background-color: #e2e8f0;
+    font-size: 0.9em;
+    font-weight: 600;
+    color: #64748b;
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+}
+
+tr:hover {
+    background-color: #f8fafc;
+}
+
+.mat-column-name { width: 30%; }
+.mat-column-place { width: 40%; }
+.mat-column-rating { width: 30%; }
+
+.table-link {
+    color: #0d6efd;
+    text-decoration: none;
+    font-weight: 500;
+}
+.table-link:hover {
+    text-decoration: underline;
+}
+
+.rating-cell-content {
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+}
+.rating-text {
+    font-size: 0.9em;
+    color: #64748b;
+}
+.stars-row {
+    display: flex;
+    align-items: center;
+}
+.star-filled {
+    color: #facc15;
+}
+.star-empty {
+    color: #cbd5e1;
+}
+
+.table-wrapper {
+    scrollbar-width: thin;
+    scrollbar-color: #a0aec0 #f8fafc;
+}
+.table-wrapper::-webkit-scrollbar {
+    width: 8px;
+}
+.table-wrapper::-webkit-scrollbar-track {
+    background: transparent;
+}
+.table-wrapper::-webkit-scrollbar-thumb {
+    background-color: #a0aec0;
+    border-radius: 4px;
+    visibility: hidden;
+}
+.table-wrapper:hover::-webkit-scrollbar-thumb {
+    visibility: visible;
+}
+
+@media (max-width: 768px) {
+    :host {
+        padding: 15px;
+    }
+    .filter-row {
+        flex-direction: column;
+        align-items: stretch;
+    }
+    .mat-column-place {
+        display: none;
+    }
+}
